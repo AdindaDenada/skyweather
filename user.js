@@ -18,9 +18,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ====== KONFIGURASI FILE STATIS ======
-app.use("/css", express.static(path.join(__dirname, "css")));
-app.use("/assets", express.static(path.join(__dirname, "assets")));
-app.use("/pages", express.static(path.join(__dirname, "pages")));
+app.use(express.static(__dirname));
 
 // ====== KONEKSI MONGODB (CLOUD/ONLINE) ======
 // Menggunakan akun MongoDB Atlas yang baru saja Anda buat
@@ -192,38 +190,36 @@ cron.schedule("0 13 * * *", async () => {
 
 // ====== ROUTES HALAMAN (GET) ======
 
-// index.html sekarang ada di ROOT, bukan di dalam folder pages
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html")); 
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 app.get("/index.html", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// File-file di bawah ini TETAP berada di dalam folder pages
 app.get("/home.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "pages", "home.html"));
+  res.sendFile(path.join(__dirname, "home.html"));
 });
 
 app.get("/tentang.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "pages", "tentang.html"));
+  res.sendFile(path.join(__dirname, "tentang.html"));
 });
 
 app.get("/bantuan.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "pages", "bantuan.html"));
+  res.sendFile(path.join(__dirname, "bantuan.html"));
 });
 
 app.get("/berita.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "pages", "berita.html"));
+  res.sendFile(path.join(__dirname, "berita.html"));
 });
 
 app.get("/login.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "pages", "login.html"));
+  res.sendFile(path.join(__dirname, "login.html"));
 });
 
 app.get("/register.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "pages", "register.html"));
+  res.sendFile(path.join(__dirname, "register.html"));
 });
 
 // ====== LOGIKA REGISTER (POST) ======
