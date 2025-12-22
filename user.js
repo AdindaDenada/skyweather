@@ -192,14 +192,16 @@ cron.schedule("0 13 * * *", async () => {
 
 // ====== ROUTES HALAMAN (GET) ======
 
+// index.html sekarang ada di ROOT, bukan di dalam folder pages
 app.get("/", (req, res) => {
-  res.redirect("/index.html");
+  res.sendFile(path.join(__dirname, "index.html")); 
 });
 
 app.get("/index.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "pages", "index.html"));
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
+// File-file di bawah ini TETAP berada di dalam folder pages
 app.get("/home.html", (req, res) => {
   res.sendFile(path.join(__dirname, "pages", "home.html"));
 });
@@ -223,7 +225,6 @@ app.get("/login.html", (req, res) => {
 app.get("/register.html", (req, res) => {
   res.sendFile(path.join(__dirname, "pages", "register.html"));
 });
-
 
 // ====== LOGIKA REGISTER (POST) ======
 app.post("/register", async (req, res) => {
