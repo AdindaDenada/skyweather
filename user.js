@@ -401,3 +401,6 @@ Coba ketik:
 server.listen(PORT, () => {
   console.log(`🚀 Server + WebSocket aktif di http://localhost:${PORT}`);
 });
+
+// Tambahkan ini di paling bawah file user.js
+module.exports = app;

@@ -1,9 +1,15 @@
 {
   "version": 2,
   "builds": [
-    { "src": "user.js", "use": "@vercel/node" }
+    {
+      "src": "user.js",
+      "use": "@vercel/node"
+    }
   ],
   "routes": [
-    { "src": "/(.*)", "dest": "/user.js" }
+    {
+      "src": "/(.*)",
+      "dest": "user.js"
+    }
   ]
 }
